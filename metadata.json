@@ -1,0 +1,5 @@
+{
+  "name": "Suno Prompter AI",
+  "description": "A professional tool to generate optimized style prompts and lyrics for AI music generators like Suno and Udio using Google Gemini.",
+  "requestFramePermissions": []
+}
