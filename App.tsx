@@ -4,7 +4,7 @@ import { TAG_CATEGORIES, INITIAL_CONFIG } from './constants';
 import { generateSongData } from './services/geminiService';
 import TagSelector from './components/TagSelector';
 import ResultDisplay from './components/ResultDisplay';
-import { Wand2, Loader2, Sparkles, RefreshCw, Music } from 'lucide-react';
+import { Wand2, Loader2, Sparkles, RefreshCw, Music, ChevronDown, ChevronUp, Settings } from 'lucide-react';
 
 const App: React.FC = () => {
   // 核心状态管理
@@ -12,6 +12,7 @@ const App: React.FC = () => {
   const [result, setResult] = useState<GeneratedResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
   // 处理标签选择/取消选择的逻辑
   const handleTagToggle = (category: keyof SongConfig, value: string, singleSelect?: boolean) => {
@@ -64,6 +65,8 @@ const App: React.FC = () => {
       moods: randomPickMultiple(TAG_CATEGORIES[1].options, 2),
       vocals: [randomPick(TAG_CATEGORIES[2].options)],
       instruments: randomPickMultiple(TAG_CATEGORIES[3].options, 2),
+      speeds: [],
+      textures: [],
     });
   };
 
@@ -106,8 +109,8 @@ const App: React.FC = () => {
                 </button>
               </div>
 
-              {/* Tag Categories */}
-              {TAG_CATEGORIES.map((category) => (
+              {/* Basic Tag Categories */}
+              {TAG_CATEGORIES.filter(c => !['speeds', 'textures'].includes(c.id)).map((category) => (
                 <TagSelector
                   key={category.id}
                   label={category.label}
@@ -117,6 +120,36 @@ const App: React.FC = () => {
                   singleSelect={category.singleSelect}
                 />
               ))}
+
+              {/* Advanced Section Toggle */}
+              <div className="py-2">
+                <button
+                  onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
+                  className="flex items-center justify-center gap-2 w-full text-sm font-medium text-slate-400 hover:text-indigo-400 transition-colors py-2"
+                >
+                  <div className="flex-1 h-px bg-slate-800"></div>
+                  <Settings size={16} />
+                  <span>高级选项 (Advanced)</span>
+                  {isAdvancedOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  <div className="flex-1 h-px bg-slate-800"></div>
+                </button>
+              </div>
+
+              {/* Advanced Tag Categories */}
+              {isAdvancedOpen && (
+                <div className="space-y-6 bg-slate-800/30 p-4 rounded-xl border border-slate-800/50 mb-6">
+                  {TAG_CATEGORIES.filter(c => ['speeds', 'textures'].includes(c.id)).map((category) => (
+                    <TagSelector
+                      key={category.id}
+                      label={category.label}
+                      options={category.options}
+                      selected={config[category.id] as string[]}
+                      onToggle={(val) => handleTagToggle(category.id, val, category.singleSelect)}
+                      singleSelect={category.singleSelect}
+                    />
+                  ))}
+                </div>
+              )}
 
               {/* Topic Input */}
               <div className="mb-6">
@@ -178,7 +211,7 @@ const App: React.FC = () => {
           {/* Right Panel: Results */}
           <div className="xl:col-span-7">
             {result ? (
-              <ResultDisplay result={result} />
+              <ResultDisplay result={result} config={config} />
             ) : (
               <div className="h-full min-h-[400px] flex flex-col items-center justify-center text-slate-600 border-2 border-dashed border-slate-800 rounded-2xl bg-slate-900/30 p-8 text-center">
                 <Music size={48} className="mb-4 opacity-20" />

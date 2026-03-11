@@ -4,6 +4,8 @@ export interface SongConfig {
   moods: string[];
   instruments: string[];
   vocals: string[];
+  speeds: string[];
+  textures: string[];
   topic: string;
   customStyle: string;
 }
@@ -19,6 +21,7 @@ export interface PromptVariation {
 export interface GeneratedResult {
   title: string;
   variations: PromptVariation[]; // 包含 3 组变体
+  lyrics: string; // 完整歌词
 }
 
 // 标签类别定义

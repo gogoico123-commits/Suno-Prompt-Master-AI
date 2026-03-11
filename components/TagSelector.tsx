@@ -18,9 +18,13 @@ const TagSelector: React.FC<TagSelectorProps> = ({
 }) => {
   return (
     <div className="mb-6">
-      <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">
+      <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center">
         {label}
-        {singleSelect && <span className="text-xs text-slate-500 ml-2 normal-case">(Single select)</span>}
+        {singleSelect && (
+          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400 border border-slate-700 normal-case tracking-normal">
+            单选
+          </span>
+        )}
       </h3>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
